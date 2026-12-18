@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>U1 耗材找模型 · 这批料能打什么</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◍</span>
+      <div>
+        <h1>这批料能打什么</h1>
+        <p class="sub">输入机器上装着的耗材，反查 Printables / MakerWorld 里能马上打的模型</p>
+      </div>
+    </div>
+    <div class="version" id="version">version …</div>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls">
+      <h2>1 · 当前装的耗材</h2>
+      <div id="spools" class="spools"></div>
+      <div class="spool-actions">
+        <button class="btn ghost" id="add-spool" type="button">＋ 添加一卷</button>
+        <select id="preset" class="preset" aria-label="从常见耗材选择"></select>
+      </div>
+
+      <h2>2 · 匹配规则</h2>
+      <div class="modes" role="radiogroup" aria-label="匹配规则">
+        <label class="mode">
+          <input type="radio" name="mode" value="fit" checked />
+          <span><b>颜色数 ≤ 当前卷数</b><small>模型用色不超过我有的卷数（推荐）</small></span>
+        </label>
+        <label class="mode">
+          <input type="radio" name="mode" value="exact" />
+          <span><b>颜色数匹配</b><small>模型用色正好等于我的卷数</small></span>
+        </label>
+        <label class="mode">
+          <input type="radio" name="mode" value="similar" />
+          <span><b>色差相似</b><small>只用色差打分，不限制颜色数（仍不超过卷数）</small></span>
+        </label>
+      </div>
+
+      <div class="sliders">
+        <label class="slider">
+          <span>色差阈值 <b id="delta-val">30</b> ΔE</span>
+          <input type="range" id="max-delta" min="5" max="60" step="1" value="30" />
+        </label>
+        <label class="slider">
+          <span>打印时长上限 <b id="minutes-val">不限</b></span>
+          <input type="range" id="max-minutes" min="0" max="48" step="1" value="0" />
+        </label>
+        <label class="check">
+          <input type="checkbox" id="exclude-support" />
+          <span>排除需要支撑的模型</span>
+        </label>
+        <label class="slider">
+          <span>最少用色数 <b id="min-colors-val">2</b> 色（只看多色）</span>
+          <input type="range" id="min-colors" min="1" max="8" step="1" value="2" />
+        </label>
+      </div>
+
+      <h2>3 · 数据源与排序</h2>
+      <div class="sources">
+        <label class="check"><input type="checkbox" class="source" value="printables" checked /> Printables</label>
+        <label class="check"><input type="checkbox" class="source" value="makerworld" checked /> MakerWorld</label>
+      </div>
+      <label class="field">
+        <span>排序</span>
+        <select id="sort">
+          <option value="easiest">最省事（色差优先）</option>
+          <option value="fastest">最快打完</option>
+          <option value="closest">最像我想做的（最大色差）</option>
+        </select>
+      </label>
+
+      <div class="actions">
+        <button class="btn primary" id="search" type="button">找出能马上打的模型</button>
+        <button class="btn ghost" id="harvest" type="button">抓取/刷新模型库</button>
+      </div>
+      <p class="hint" id="hint"></p>
+    </section>
+
+    <section class="results-wrap">
+      <div class="results-head">
+        <h2>结果 <span id="result-count" class="badge">0</span></h2>
+        <div class="status" id="status">等待输入耗材后搜索</div>
+      </div>
+      <div class="progress" id="progress" hidden>
+        <div class="progress-bar" id="progress-bar"></div>
+        <span id="progress-text"></span>
+      </div>
+      <div class="grid" id="results"></div>
+      <div class="empty" id="empty">
+        <p>先在上面填好你的耗材颜色，再点「找出能马上打的模型」。</p>
+        <p class="small">第一次使用请先点「抓取/刷新模型库」，把 Printables 和 MakerWorld 的模型颜色抓下来（各 60 条左右）。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>数据来自 Printables 公开 GraphQL 与 MakerWorld 页面接口；MakerWorld 需要本机 camofox-browser 服务。</span>
+    <span id="stats"></span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
