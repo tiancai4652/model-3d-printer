@@ -1,0 +1,6 @@
+[environments.u1-finder]
+label = "U1 耗材找模型"
+start = "pip3 install -q -r requirements.txt && GIT_SHA=$(git rev-parse HEAD) python3 -m uvicorn app.main:app --host 0.0.0.0 --port $MULTICA_PORT"
+url = "http://100.123.101.89:$MULTICA_PORT"
+ready = "http://127.0.0.1:$MULTICA_PORT/api/version"
+ttl = "168h"

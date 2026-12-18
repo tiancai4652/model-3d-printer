@@ -33,6 +33,21 @@ pip install -r requirements.txt
 > （本仓库 checkout 路径），不要从会被清理的临时目录启动，否则进程还在、
 > 代码被删，访问会 500 / 拒绝连接。
 
+### 平台托管（推荐，跑完不会掉）
+
+仓库根目录的 `.multica/environments.toml` 声明了 `u1-finder` 环境，由 Multica
+守护进程托管：run 结束后继续运行、日志由守护进程保存、在 issue 侧栏
+「Environments」里可直接打开/停止。
+
+```bash
+multica env start u1-finder    # 启动并打印访问地址
+multica env list               # 查看运行中的环境
+multica env stop u1-finder     # 停止
+```
+
+监听 `0.0.0.0`，因此本机 `http://localhost:<port>` 与 Tailscale 地址
+`http://100.123.101.89:<port>` 都能打开；TTL 默认 168 小时。
+
 **第一次使用**：先点左下角「抓取/刷新模型库」。它会把 Printables 与 MakerWorld
 的模型详情（含颜色）抓进本地 SQLite 缓存；两个站各抓满约 60 条带颜色模型后自动停止。
 之后搜索都是本地缓存，秒开。
