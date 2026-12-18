@@ -21,12 +21,17 @@
 
 ```bash
 cd model-3d-printer
-python3 -m venv .venv && source .venv/bin/activate   # 可选
 pip install -r requirements.txt
-python3 -m uvicorn app.main:app --host 127.0.0.1 --port 8765
+./run.sh start          # 后台启动并打印地址
+# 打开 http://127.0.0.1:8765
+# ./run.sh status       # 查看状态
+# ./run.sh stop         # 停止
+# ./run.sh fg           # 前台运行（Ctrl+C 停止）
 ```
 
-打开 <http://127.0.0.1:8765>。
+> 服务会写 `data/uvicorn.pid` 与 `data/uvicorn.log`；请从**固定目录**启动
+> （本仓库 checkout 路径），不要从会被清理的临时目录启动，否则进程还在、
+> 代码被删，访问会 500 / 拒绝连接。
 
 **第一次使用**：先点左下角「抓取/刷新模型库」。它会把 Printables 与 MakerWorld
 的模型详情（含颜色）抓进本地 SQLite 缓存；两个站各抓满约 60 条带颜色模型后自动停止。

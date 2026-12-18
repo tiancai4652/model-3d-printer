@@ -5,8 +5,11 @@
 ```bash
 cd model-3d-printer
 pip install -r requirements.txt
-GIT_SHA=$(git rev-parse HEAD) python3 -m uvicorn app.main:app --host 127.0.0.1 --port 8765
+./run.sh start     # 或 ./run.sh fg
 ```
+
+`run.sh start` 会以 `GIT_SHA=$(git rev-parse HEAD)` 后台启动，PID/日志落在
+`data/uvicorn.pid`、`data/uvicorn.log`，并打印访问地址；`./run.sh status|stop` 管理。
 
 - 访问：<http://127.0.0.1:8765>
 - 版本：`curl -s http://127.0.0.1:8765/api/version`（`version` 字段即交付提交 SHA；
